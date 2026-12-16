@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,36 +10,33 @@ using System.Security.Claims;
 
 namespace BlazorApp
 {
-    [Route("/[controller]")]
+    [Route("admin")]
     [ApiController]
     public class AdminController : ControllerBase
     {
         [HttpPost]
         public async Task<ActionResult> Login([FromForm] string account)
         {
-            if (account == "user")
+            var role = account switch
             {
-                List<Claim> claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Role, "user")
-                };
-                ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims, "auth");
-                ClaimsPrincipal claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
-                await HttpContext.SignInAsync(claimsPrincipal);
-
-            }
-            if (account == "admin")
+                "user" => "user",
+                "admin" => "admin",
+                _ => null
+            };
+            if (role == null)
             {
-                List<Claim> claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Role, "admin")
-                };
-                ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims, "auth");
-                ClaimsPrincipal claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
-                await HttpContext.SignInAsync(claimsPrincipal);
-
+                return BadRequest("Enter either 'user' or 'admin'.");
             }
-            return Redirect("/adminpage");
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Role, role)
+            };
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+            return LocalRedirect("/adminpage");
         }
     }
 }

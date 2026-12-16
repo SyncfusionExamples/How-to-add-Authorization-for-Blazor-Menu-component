@@ -14,15 +14,16 @@
 }
 
 @code{
-    private List<MenuData> items;
+    private List<MenuData> items = new List<MenuData>();
     [CascadingParameter]
-    private Task<AuthenticationState> authenticationStateTask { get; set; }
+    private Task<AuthenticationState>? authenticationStateTask { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-        var user = (await authenticationStateTask).User;
-        items = new List<MenuData>();
+        var authStateTask = authenticationStateTask
+            ?? throw new InvalidOperationException("Authentication state was not provided.");
+        var user = (await authStateTask).User;
         items.Add(new MenuData { Text = "Home" });
         items.Add(new MenuData { Text = "Reports" });
         if (user.IsInRole("user"))
@@ -31,7 +32,7 @@
         }
         if (user.IsInRole("admin"))
         {
-            items.Add(new MenuData { Text = "Adminstration" });
+            items.Add(new MenuData { Text = "Administration" });
         }
         items.Add(new MenuData { Text = "Contact Us" });
     }
@@ -42,6 +43,6 @@
         {
             get;
             set;
-        }
+        } = string.Empty;
     }
 }
