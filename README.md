@@ -3,6 +3,8 @@
 ## Project Overview
 This sample demonstrates how to display different menu items based on a user's role in a Blazor application. It uses the Syncfusion [Blazor Menu Bar](https://www.syncfusion.com/blazor-components/blazor-menu-bar) component and ASP.NET Core authorization to show role-specific navigation options.
 
+The `user` and `admin` values are for demonstration only; this sample does not validate real credentials and is not production authentication.
+
 ## Features
 - Uses the Syncfusion Blazor `SfMenu` component to render navigation items.
 - Restricts access to the menu page to users with the `user` or `admin` role.
@@ -12,7 +14,7 @@ This sample demonstrates how to display different menu items based on a user's r
 ## Prerequisites
 Ensure the following requirements are met before running this project:
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) version 17.14 or later, or [Visual Studio Code](https://code.visualstudio.com/) with the C# Dev Kit extension
+- [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/), or [Visual Studio Code](https://code.visualstudio.com/) with the C# Dev Kit extension
 
 ## Installation
 
@@ -23,7 +25,7 @@ git clone https://github.com/SyncfusionExamples/How-to-add-Authorization-for-Bla
 ```
 
 ### Run the Application
-**Visual Studio 2022**
+**Visual Studio 2026**
 
 1. Open the cloned repository folder.
 2. Open the project file:
